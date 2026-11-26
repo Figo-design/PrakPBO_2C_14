@@ -1,4 +1,6 @@
-package id.ac.polinema;
+package id.ac.polinema.frontend;
+
+import id.ac.polinema.backend.User;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
@@ -107,13 +109,27 @@ public class LoginSiprei {
                 return;
             }
 
-            // TODO: cek email dan kata sandi ke database (PreparedStatement)
+            // Cek email dan kata sandi ke database lewat class User (backend)
+            User user = new User().login(email, sandi);
+
+            if (user.getIdUser() == 0) { //id 0 = email/kata sandi salah
+                JOptionPane.showMessageDialog(
+                    frame,
+                    "Email atau Kata Sandi salah!",
+                    "Login Gagal",
+                    JOptionPane.ERROR_MESSAGE
+                );
+                txtSandi.setText("");
+                return;
+            }
+
             JOptionPane.showMessageDialog(
                 frame,
-                "Login berhasil: " + email,
-                "Info",
+                "Selamat datang, " + user.getNama() + " (" + user.getRole() + ")",
+                "Login Berhasil",
                 JOptionPane.INFORMATION_MESSAGE
             );
+            // TODO: buka form utama, lalu frame.dispose();
         });
 
         frame.setVisible(true);
